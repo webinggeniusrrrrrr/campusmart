@@ -352,3 +352,50 @@
 .inbox-welcome-tip{display:flex;align-items:center;gap:9px;margin-top:8px;padding:11px 15px;border:1px solid #e8eee4;border-radius:12px;background:#fff;color:var(--green);box-shadow:0 5px 18px #203b2408}
 .inbox-welcome-tip span{font-size:10px;font-weight:700;color:#647267}
 @media(max-width:760px){.inbox-redesign .inbox-chat{min-height:390px}.inbox-redesign .inbox-welcome{min-height:390px;padding:38px 22px}.inbox-welcome-art{transform:scale(.9);margin-bottom:0!important}.inbox-redesign .inbox-welcome h2{font-size:24px}}
+
+
+/* Inbox conversation list polish */
+.inbox-redesign .conversation-sidebar{
+  overflow:hidden;
+  border:1px solid #e8eee6;
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 12px 34px rgba(29,48,31,.055);
+}
+.inbox-sidebar-title{padding:22px 20px 17px}
+.inbox-sidebar-title h2{font-size:19px;letter-spacing:-.035em}
+.inbox-sidebar-title>div>span{display:block;margin-top:3px;font-size:11px;color:#879187}
+.inbox-sidebar-title .inbox-count{width:32px;height:32px;border-radius:11px;font-size:12px}
+.inbox-search{height:44px;margin:0 15px 14px;padding:0 13px;border:1px solid #e7ece5;border-radius:12px;background:#f8faf7}
+.inbox-search:focus-within{border-color:#9dbb91;background:#fff;box-shadow:0 0 0 3px rgba(110,151,91,.1)}
+.inbox-search input{font-size:12px}
+.conversation-list{max-height:510px;padding:0 9px 9px;overscroll-behavior:contain}
+.inbox-redesign .conversation-row{
+  width:100%;min-width:0;min-height:72px;gap:12px;
+  margin:3px 0;padding:12px 11px;border:1px solid transparent;
+  border-radius:13px;background:#fff;text-align:left;
+}
+.inbox-redesign .conversation-row:hover{background:#f7faf5;border-color:#edf2e9}
+.inbox-redesign .conversation-row.active{
+  background:#eff6eb;border-color:#dce9d5;
+  box-shadow:inset 3px 0 #648c50;
+}
+.inbox-redesign .conversation-avatar{
+  width:44px;height:44px;flex-basis:44px;border-radius:50%;
+  background:linear-gradient(145deg,#e8f1e4,#dcebd5);
+  color:#426b36;font-size:12px;letter-spacing:.02em;
+}
+.inbox-redesign .conversation-copy{gap:5px}
+.inbox-redesign .conversation-copy b{font-size:13px;font-weight:750;letter-spacing:-.015em;color:#202820}
+.inbox-redesign .conversation-copy small{font-size:10px;color:#8a958b}
+.inbox-redesign .conversation-chevron{display:grid;place-items:center;width:24px;height:24px;flex:0 0 24px;border-radius:8px;background:#f5f7f3;color:#8a9789;font-size:19px;line-height:1}
+.inbox-redesign .conversation-row.active .conversation-chevron{background:#e1edd9;color:#527746}
+.inbox-list-empty{margin:8px;padding:38px 18px;border:1px dashed #e1e9dd;border-radius:13px;background:#fafcf9}
+@media(max-width:700px){
+ .inbox-redesign .conversation-sidebar{max-height:300px;border-radius:15px}
+ .inbox-sidebar-title{padding:17px 16px 13px}
+ .conversation-list{max-height:205px;padding:0 8px 8px}
+ .inbox-redesign .conversation-row{min-height:65px;padding:10px}
+ .inbox-redesign .conversation-avatar{width:40px;height:40px;flex-basis:40px}
+ .inbox-redesign .conversation-copy b{font-size:12px}
+}
