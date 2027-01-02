@@ -331,3 +331,24 @@
  .inbox-safety-note{padding:0 12px 12px}
 }
 @media(max-width:380px){.chat-private{display:none}.inbox-redesign .inbox-message{max-width:88%}.inbox-heading h1{font-size:34px}}
+
+
+/* Inbox empty conversation panel refresh */
+.inbox-redesign .inbox-chat{min-height:590px;display:flex;flex-direction:column}
+.inbox-redesign .inbox-welcome{position:relative;isolation:isolate;min-height:100%;overflow:hidden;gap:15px;padding:54px clamp(22px,6vw,76px);background:radial-gradient(ellipse at 50% 38%,#f1f7ed 0%,#fbfcfa 42%,#fff 78%)}
+.inbox-redesign .inbox-welcome:before,.inbox-redesign .inbox-welcome:after{content:"";position:absolute;z-index:-1;border:1px solid #e9f0e5;border-radius:50%;width:310px;height:310px;top:50%;left:50%;transform:translate(-50%,-57%)}
+.inbox-redesign .inbox-welcome:after{width:420px;height:420px;border-color:#f0f4ed}
+.inbox-redesign .inbox-welcome .inbox-welcome-art{position:relative;width:112px;height:104px;display:block;margin-bottom:4px}
+.inbox-welcome-art:before{content:"";position:absolute;width:76px;height:76px;left:16px;top:12px;border-radius:25px;background:#eaf3e5;transform:rotate(-8deg)}
+.inbox-welcome-art:after{content:"";position:absolute;width:48px;height:48px;right:1px;bottom:1px;border-radius:16px;background:#dcebd4;border:5px solid #fff}
+.inbox-art-bubble{position:absolute;z-index:1;display:grid;place-items:center;box-shadow:0 8px 20px #203b2412}
+.inbox-art-one{width:58px;height:58px;left:5px;top:15px;border-radius:19px;background:#fff;color:var(--green)}
+.inbox-art-two{width:37px;height:37px;right:6px;bottom:8px;border-radius:13px;background:var(--green);color:#fff}
+.inbox-art-spark{position:absolute;right:2px;top:1px;color:#a0bd8f;font-size:21px}
+.inbox-welcome-kicker{font-size:9px;font-weight:800;letter-spacing:1.8px;color:#78916f}
+.inbox-redesign .inbox-welcome h2{max-width:420px;font-size:clamp(22px,3vw,31px);line-height:1.2;letter-spacing:-.8px;margin:0;color:var(--ink)}
+.inbox-redesign .inbox-welcome h2 em{font-style:normal;color:var(--green)}
+.inbox-redesign .inbox-welcome p{max-width:390px;font-size:12px;line-height:1.8;color:#778279}
+.inbox-welcome-tip{display:flex;align-items:center;gap:9px;margin-top:8px;padding:11px 15px;border:1px solid #e8eee4;border-radius:12px;background:#fff;color:var(--green);box-shadow:0 5px 18px #203b2408}
+.inbox-welcome-tip span{font-size:10px;font-weight:700;color:#647267}
+@media(max-width:760px){.inbox-redesign .inbox-chat{min-height:390px}.inbox-redesign .inbox-welcome{min-height:390px;padding:38px 22px}.inbox-welcome-art{transform:scale(.9);margin-bottom:0!important}.inbox-redesign .inbox-welcome h2{font-size:24px}}
