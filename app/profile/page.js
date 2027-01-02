@@ -36,14 +36,23 @@ export default function Profile(){
     return()=>{active=false};
   },[]);
 
-  async function saveProfile(e){
+  async function savePersonal(e){
     e.preventDefault();setBusy("profile");setMsg("");
     const f=new FormData(e.currentTarget);
     const {error}=await supabase.from("profiles").update({
-      full_name:f.get("name"),phone:f.get("phone")||null,campus_id:f.get("campus")||null,
+      full_name:f.get("name"),phone:f.get("phone")||null,campus_id:f.get("campus")||null
+    }).eq("id",user.id);
+    setMsg(error?.message||"Your personal details have been saved.");
+    setBusy("");
+  }
+
+  async function saveStore(e){
+    e.preventDefault();setBusy("store");setMsg("");
+    const f=new FormData(e.currentTarget);
+    const {error}=await supabase.from("profiles").update({
       store_name:f.get("store_name")||null,bio:f.get("bio")||null
     }).eq("id",user.id);
-    setMsg(error?.message||"Your profile details have been saved.");
+    setMsg(error?.message||"Your storefront details have been saved.");
     setBusy("");
   }
 
@@ -114,7 +123,7 @@ export default function Profile(){
           <div className="profile-image-preview">{avatarPreview?<img src={avatarPreview} alt="Profile"/>:<UserRound size={27}/>}</div>
           <div className="profile-image-copy"><b>Profile photo</b><span>JPG, PNG or WebP · up to 2 MB</span><label className="btn btn-outline upload-control"><Upload size={14}/> {busy==="avatar"?"Uploading…":"Upload photo"}<input type="file" accept="image/png,image/jpeg,image/webp" disabled={!!busy} onChange={e=>uploadImage(e.target.files?.[0],"avatar")}/></label></div>
         </div>
-        <form onSubmit={saveProfile} className="settings-form">
+        <form onSubmit={savePersonal} className="settings-form">
           <label>Display name<input name="name" defaultValue={p.full_name||""} required maxLength="100"/></label>
           <label>Phone number<input name="phone" type="tel" defaultValue={p.phone||""} placeholder="Your contact number"/></label>
           <label>Campus<select name="campus" defaultValue={p.campus_id||""}><option value="">Choose campus</option>{schools.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
@@ -128,10 +137,10 @@ export default function Profile(){
           <div className="store-logo-preview">{logoPreview?<img src={logoPreview} alt="Store logo"/>:<ImageIcon size={28}/>}</div>
           <div className="profile-image-copy"><b>Store logo</b><span>Square images work best · JPG, PNG or WebP · up to 2 MB</span><label className="btn btn-outline upload-control"><Upload size={14}/>{busy==="logo"?"Uploading…":logoPreview?"Change store logo":"Upload store logo"}<input type="file" accept="image/png,image/jpeg,image/webp" disabled={!!busy} onChange={e=>uploadImage(e.target.files?.[0],"logo")}/></label></div>
         </div>
-        <form onSubmit={saveProfile} className="settings-form">
+        <form onSubmit={saveStore} className="settings-form">
           <label>Store name<input name="store_name" defaultValue={p.store_name||""} maxLength="80" placeholder="Your shop or brand name"/></label>
           <label>Store bio<textarea name="bio" defaultValue={p.bio||""} maxLength="500" placeholder="Tell students about your store."/></label>
-          <button className="btn btn-dark" disabled={!!busy}>{busy==="profile"?"Saving…":"Save storefront details"}</button>
+          <button className="btn btn-dark" disabled={!!busy}>{busy==="store"?"Saving…":"Save storefront details"}</button>
         </form>
       </section>
 
