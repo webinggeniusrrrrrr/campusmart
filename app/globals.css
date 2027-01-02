@@ -165,3 +165,14 @@
 }
 
 .store-avatar{overflow:hidden}.store-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+
+
+/* Authentication field icons and password visibility */
+.auth-field{display:flex;align-items:center;gap:9px;width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:0 11px;background:#fff;color:#89948c}
+.auth-field:focus-within{border-color:var(--green);box-shadow:0 0 0 3px #17604412}
+.auth-field input{flex:1;min-width:0;width:100%;border:0!important;outline:0!important;box-shadow:none!important;padding:12px 0!important;background:transparent!important;color:var(--ink);font:inherit;font-size:12px}
+.password-visibility{display:grid;place-items:center;flex:0 0 30px;width:30px;height:32px;border:0;background:transparent;color:#6f7d72;cursor:pointer;border-radius:6px}
+.password-visibility:hover{background:#edf4e8;color:var(--green)}
+.auth-text-action{display:block;margin:13px auto 0;border:0;background:transparent;color:var(--green);font-size:10px;font-weight:700;cursor:pointer}
+.auth-text-action:disabled{opacity:.55;cursor:not-allowed}
+.form-message.auth-error{background:#fff0ee;color:#9c3f35}
