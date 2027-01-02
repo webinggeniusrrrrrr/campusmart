@@ -5,14 +5,24 @@ import {supabase} from "../../lib/supabase";
 import {Send,Search,MessageCircle,ArrowLeft,UserRound,Inbox as InboxIcon} from "lucide-react";
 
 export default function Inbox(){
- const [user,setUser]=useState(null),[chats,setChats]=useState([]),[active,setActive]=useState(null),[msgs,setMsgs]=useState([]),[sending,setSending]=useState(false),[loading,setLoading]=useState(false),[search,setSearch]=useState("");
+ const ADMIN_ID="fef4e33a-687a-4d56-b03d-abb700d89a0a";\n const [user,setUser]=useState(null),[chats,setChats]=useState([]),[active,setActive]=useState(null),[msgs,setMsgs]=useState([]),[sending,setSending]=useState(false),[loading,setLoading]=useState(false),[search,setSearch]=useState("");
  const inputRef=useRef(null),listRef=useRef(null);
  async function loadChats(uid){
   const {data,error}=await supabase.from("conversations").select("*").or("buyer_id.eq."+uid+",seller_id.eq."+uid).order("last_message_at",{ascending:false});
   if(error){console.error(error);return}
-  const ids=[...new Set((data||[]).map(c=>c.buyer_id===uid?c.seller_id:c.buyer_id))];let people={};
+  let rows=data||[];
+  const params=new URLSearchParams(window.location.search);
+  if(params.get("support")==="1"&&uid!==ADMIN_ID){
+   let support=rows.find(c=>c.buyer_id===uid&&c.seller_id===ADMIN_ID&&!c.product_id);
+   if(!support){
+    const {data:created,error:createError}=await supabase.from("conversations").insert({buyer_id:uid,seller_id:ADMIN_ID,product_id:null}).select("*").single();
+    if(createError){console.error("Could not open CampusMart support chat:",createError);return}
+    support=created;rows=[support,...rows];
+   }
+  }
+  const ids=[...new Set(rows.map(c=>c.buyer_id===uid?c.seller_id:c.buyer_id))];let people={};
   if(ids.length){const {data:profiles}=await supabase.from("profiles").select("id,full_name").in("id",ids);(profiles||[]).forEach(p=>people[p.id]=p.full_name||"CampusMart user")}
-  const enriched=(data||[]).map(c=>({...c,other_name:people[c.buyer_id===uid?c.seller_id:c.buyer_id]||"CampusMart user"}));
+  const enriched=rows.map(c=>({...c,other_name:(c.buyer_id===ADMIN_ID||c.seller_id===ADMIN_ID)?"CampusMart Support":people[c.buyer_id===uid?c.seller_id:c.buyer_id]||"CampusMart user"}));
   setChats(enriched);const cid=new URLSearchParams(window.location.search).get("conversation");
   if(cid){const selected=enriched.find(x=>x.id===cid);if(selected)setActive(selected)}
  }
