@@ -24,7 +24,7 @@ export default function Profile(){
       if(!active)return;
       setUser(data.user);
       const [pr,sc]=await Promise.all([
-        supabase.from("profiles").select("full_name,phone,campus_id,avatar_url,store_name,store_logo_url,bio").eq("id",data.user.id).maybeSingle(),
+        supabase.from("profiles").select("full_name,phone,campus_id,avatar_url,store_name,store_logo_url,bio,store_status").eq("id",data.user.id).maybeSingle(),
         supabase.from("campuses").select("id,name").eq("is_active",true)
       ]);
       if(!active)return;
@@ -50,7 +50,7 @@ export default function Profile(){
     e.preventDefault();setBusy("store");setMsg("");
     const f=new FormData(e.currentTarget);
     const {error}=await supabase.from("profiles").update({
-      store_name:f.get("store_name")||null,bio:f.get("bio")||null
+      store_name:f.get("store_name")||null,bio:f.get("bio")||null,store_status:f.get("store_status")||"available"
     }).eq("id",user.id);
     setMsg(error?.message||"Your storefront details have been saved.");
     setBusy("");
@@ -139,6 +139,7 @@ export default function Profile(){
         </div>
         <form onSubmit={saveStore} className="settings-form">
           <label>Store name<input name="store_name" defaultValue={p.store_name||""} maxLength="80" placeholder="Your shop or brand name"/></label>
+          <label>Store availability<select name="store_status" defaultValue={p.store_status||"available"}><option value="available">Available — accepting enquiries</option><option value="busy">Busy — replies may be delayed</option><option value="away">Away — temporarily unavailable</option></select></label>
           <label>Store bio<textarea name="bio" defaultValue={p.bio||""} maxLength="500" placeholder="Tell students about your store."/></label>
           <button className="btn btn-dark" disabled={!!busy}>{busy==="store"?"Saving…":"Save storefront details"}</button>
         </form>
