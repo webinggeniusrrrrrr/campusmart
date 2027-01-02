@@ -115,3 +115,51 @@
 .menu-signout{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#a33e36!important;border-color:#f0d9d6!important;background:#fff!important}
 @media(min-width:851px){.mobile-menu{min-height:430px}}
 @media(max-width:850px){.mobile-menu{display:flex;flex-direction:column}.mobile-menu-footer{padding:16px 4px 8px}.menu-signout{align-self:flex-end}}
+
+
+/* Tighter header spacing between menu and notification control */
+.app-header{gap:14px}
+.app-header>.menu-btn{margin-left:auto}
+.app-header>.header-actions{margin-left:0;flex:0 0 auto}
+.header-notification{margin-left:0}
+
+/* Expanded profile and account settings */
+.profile-settings{max-width:820px;margin-top:38px}
+.profile-intro{font-size:12px;color:#7b877e;margin:0 0 22px}
+.settings-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;margin:16px 0;box-shadow:0 8px 25px #18321d08}
+.settings-card-head{display:flex;align-items:flex-start;gap:12px;color:var(--green);padding-bottom:17px;border-bottom:1px solid #edf0eb}
+.settings-card-head>div{min-width:0}
+.settings-card-head h2{font-family:Manrope,sans-serif;font-size:16px;color:var(--ink);margin:0 0 5px}
+.settings-card-head p{font-size:10px;color:#879188;margin:0;line-height:1.6}
+.settings-form{display:grid;gap:13px;margin-top:18px}
+.settings-form label{display:grid;gap:7px;font-size:10px;font-weight:700;color:#56645b}
+.settings-form input,.settings-form select,.settings-form textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:7px;padding:12px;background:#fff;color:var(--ink);font:inherit;font-size:12px;outline-color:var(--green)}
+.settings-form textarea{min-height:100px;resize:vertical}
+.settings-form .btn{justify-self:start;margin-top:3px}
+.profile-image-row,.store-logo-row{display:flex;align-items:center;gap:15px;padding-top:18px}
+.profile-image-preview,.store-logo-preview{width:76px;height:76px;flex:0 0 76px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#edf4e8;color:var(--green);border:1px solid var(--line)}
+.profile-image-preview img,.store-logo-preview img{width:100%;height:100%;object-fit:cover}
+.store-logo-preview{border-radius:12px;background:#f5f7f3}
+.profile-image-copy{display:grid;gap:5px;min-width:0}
+.profile-image-copy b{font-size:11px}
+.profile-image-copy>span{font-size:9px;color:#879188;line-height:1.5}
+.upload-control{position:relative;justify-self:start;margin-top:5px;padding:9px 12px;font-size:10px;overflow:hidden}
+.upload-control input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.current-email{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0 0;font-size:10px}
+.current-email span{color:#879188}
+.current-email b{overflow-wrap:anywhere;text-align:right}
+.reset-password{margin-top:15px;font-size:10px}
+.settings-message{padding:12px 14px;background:#edf4e8;border-radius:8px;line-height:1.6}
+@media(max-width:640px){
+ .app-header{gap:9px;padding-left:14px;padding-right:14px}
+ .app-header>.menu-btn{margin-left:auto;padding:9px 10px}
+ .app-header>.header-actions{margin-left:0}
+ .header-notification{width:39px;height:39px}
+ .settings-card{padding:16px}
+ .profile-settings{margin-top:25px}
+ .settings-card-head h2{font-size:15px}
+ .profile-image-preview,.store-logo-preview{width:64px;height:64px;flex-basis:64px}
+ .current-email{align-items:flex-start;flex-direction:column}
+ .current-email b{text-align:left}
+ .settings-form .btn{width:100%;justify-content:center}
+}
