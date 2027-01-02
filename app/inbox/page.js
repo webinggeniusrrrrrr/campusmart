@@ -30,7 +30,7 @@ export default function Inbox(){
     <div className="inbox-sidebar-title"><div><h2>Messages</h2><span>{chats.length} {chats.length===1?"conversation":"conversations"}</span></div><span className="inbox-count">{chats.length}</span></div>
     <label className="inbox-search"><Search size={16}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search conversations"/></label>
     <div className="conversation-list">
-     {filtered.map(c=><button className={"conversation-row inbox-conversation "+(active?.id===c.id?"active":"")} key={c.id} onClick={()=>setActive(c)}><span className="conversation-avatar">{initials(c.other_name)}</span><span className="conversation-copy"><b>{c.other_name}</b><small>{c.id===active?.id?"Currently open":"Private conversation"}</small></span><span className="conversation-chevron">›</span></button>)}
+     {filtered.map(c=><button className={"conversation-row inbox-conversation "+(active?.id===c.id?"active":"")} key={c.id} onClick={()=>setActive(c)}><span className="conversation-avatar">{initials(c.other_name)}</span><span className="conversation-copy"><b>{c.other_name}</b></span></button>)}
      {!filtered.length&&<div className="inbox-list-empty"><InboxIcon size={25}/><b>{chats.length?"No matches found":"No conversations yet"}</b><span>{chats.length?"Try another name.":"Open a listing and contact its seller to start chatting."}</span></div>}
     </div>
    </aside>
