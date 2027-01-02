@@ -86,7 +86,7 @@ export default function Profile(){
   }
 
   async function changePassword(e){
-    e.preventDefault();setBusy("password");setMsg("");
+    e.preventDefault();const form=e.currentTarget;setBusy("password");setMsg("");
     const f=new FormData(e.currentTarget);
     const current=f.get("current_password"),next=f.get("new_password"),confirm=f.get("confirm_password");
     if(next.length<8){setMsg("Use at least 8 characters for your new password.");setBusy("");return;}
@@ -98,7 +98,7 @@ export default function Profile(){
     const {error}=await supabase.auth.updateUser({password:next});
     setMsg(error?.message||"Your password has been updated.");
     setBusy("");
-    if(!error)e.currentTarget.reset();
+    if(!error)form.reset();
   }
 
   async function sendReset(){
