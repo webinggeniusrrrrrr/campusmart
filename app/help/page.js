@@ -1,8 +1,7 @@
 "use client";
 import {useMemo,useState} from "react";
-import Link from "next/link";
 import SiteNav from "../components/SiteNav";
-import {Search,ShoppingBag,Store,MessageCircle,ShieldCheck,UserRound,ChevronDown,Mail,ArrowRight,LifeBuoy} from "lucide-react";
+import {Search,ShoppingBag,Store,ShieldCheck,UserRound,ChevronDown,Mail,ArrowRight,LifeBuoy} from "lucide-react";
 
 const articles=[
  {category:"Buying",q:"How do I find an item?",a:"Open the Marketplace, browse the categories or use the search bar. Select View listing to see the full details and contact the seller through CampusMart Inbox if you are interested."},
@@ -25,6 +24,6 @@ export default function HelpCentre(){
  return <><SiteNav/><main className="standalone page-wide help-page">
   <section className="help-hero"><div className="help-hero-copy"><span className="eyebrow"><LifeBuoy size={14}/> CAMPUSMART SUPPORT</span><h1>How can we <em>help?</em></h1><p>Find quick answers about buying, selling and managing your CampusMart account.</p><label className="help-search"><Search size={19}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search help articles..."/>{query&&<button type="button" onClick={()=>setQuery("")}>Clear</button>}</label></div><div className="help-hero-art"><div className="help-art-card"><LifeBuoy size={38}/><span>We're here to help</span><small>CampusMart Help Centre</small></div></div></section>
   <section className="help-content"><aside className="help-categories"><h2>Help topics</h2>{categories.map(c=>{const Icon=icons[c];return <button key={c} className={category===c?"active":""} onClick={()=>setCategory(c)}>{Icon&&<Icon size={16}/ >}{c}<ArrowRight size={14}/></button>})}</aside><div className="help-questions"><div className="help-section-heading"><div><span className="eyebrow">QUICK ANSWERS</span><h2>{category==="All topics"?"Frequently asked questions":category+" help"}</h2></div><span>{filtered.length} articles</span></div>{filtered.length?filtered.map((item,i)=><details className="help-faq" key={item.q} open={!!query}><summary><span>{item.q}</span><ChevronDown size={18}/></summary><p>{item.a}</p></details>):<div className="help-no-results"><Search size={24}/><b>No matching articles</b><span>Try a different search or choose another topic.</span></div>}</div></section>
-  <section className="help-contact"><div className="help-contact-icon"><MessageCircle size={23}/></div><div><span className="eyebrow">NEED MORE HELP?</span><h2>Still have a question?</h2><p>Reach the CampusMart support team and include as much detail as you can.</p></div><div className="help-contact-actions"><Link className="btn btn-dark" href="/inbox">Open inbox <ArrowRight size={15}/></Link><a className="btn btn-outline" href="mailto:erocoretechnologies@gmail.com?subject=CampusMart%20Support"><Mail size={15}/> Email support</a></div></section>
+  <section className="help-contact"><div className="help-contact-icon"><Mail size={23}/></div><div><span className="eyebrow">NEED MORE HELP?</span><h2>Still have a question?</h2><p>Reach the CampusMart support team and include as much detail as you can.</p></div><div className="help-contact-actions"><a className="btn btn-outline" href="mailto:erocoretechnologies@gmail.com?subject=CampusMart%20Support"><Mail size={15}/> Email support</a></div></section>
  </main></>;
 }
