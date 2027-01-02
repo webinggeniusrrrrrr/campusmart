@@ -23,7 +23,7 @@ export default function Inbox(){
   }
   const ids=[...new Set(rows.map(c=>c.buyer_id===uid?c.seller_id:c.buyer_id))];let people={};
   if(ids.length){const {data:profiles}=await supabase.from("profiles").select("id,full_name").in("id",ids);(profiles||[]).forEach(p=>people[p.id]=p.full_name||"CampusMart user")}
-  const enriched=rows.map(c=>({...c,other_name:(c.buyer_id===ADMIN_ID||c.seller_id===ADMIN_ID)?"CampusMart Support":people[c.buyer_id===uid?c.seller_id:c.buyer_id]||"CampusMart user"}));
+  const enriched=rows.map(c=>({...c,other_name:(!c.product_id&&(c.buyer_id===ADMIN_ID||c.seller_id===ADMIN_ID))?"CampusMart Support":people[c.buyer_id===uid?c.seller_id:c.buyer_id]||"CampusMart user"}));
   setChats(enriched);const cid=new URLSearchParams(window.location.search).get("conversation");
   if(cid){const selected=enriched.find(x=>x.id===cid);if(selected)setActive(selected)}
  }
