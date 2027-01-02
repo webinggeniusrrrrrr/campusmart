@@ -85,3 +85,17 @@
 @media(max-width:980px){.marketplace-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}}
 @media(max-width:640px){.market-page{padding-left:14px;padding-right:14px}.marketplace-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 9px}.marketplace-grid .product-info{padding:10px}.marketplace-grid .product-info h3{font-size:12px;margin:8px 0}.marketplace-grid .product-info .description{font-size:10px;min-height:30px}.marketplace-grid .product-meta{font-size:7px}.marketplace-grid .product-meta span:last-child{white-space:normal}.marketplace-grid .product-bottom b{font-size:12px}.marketplace-grid .product-bottom a{font-size:9px}.marketplace-grid .card-actions{gap:6px;margin-top:10px}.marketplace-grid .card-actions .btn{flex-basis:100%;padding:10px 6px}.marketplace-grid .card-actions .compare-add{flex:1 1 100%;padding:9px 6px}.marketplace-grid .condition{font-size:7px;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 @media(max-width:360px){.market-page{padding-left:10px;padding-right:10px}.marketplace-grid{gap:9px 7px}.marketplace-grid .product-info{padding:8px}.marketplace-grid .product-info h3{font-size:11px}.marketplace-grid .product-bottom{flex-direction:column}.marketplace-grid .card-actions .btn{font-size:9px}}
+
+
+/* Minimal marketplace cards: image, product name, price and view action only */
+.marketplace-grid .product-card{display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.marketplace-grid .product-image{display:block;width:100%;height:auto;aspect-ratio:5/4;min-height:0;overflow:hidden;background:#f5f7f4}
+.marketplace-grid .product-image img{display:block;width:100%;height:100%;object-fit:contain;padding:8px}
+.marketplace-grid .product-info{display:flex;flex:1;flex-direction:column;gap:8px;min-width:0;padding:12px}
+.marketplace-grid .product-info h3{font-size:13px;line-height:1.4;margin:0;overflow-wrap:anywhere}
+.marketplace-grid .product-bottom{margin:0;display:block}
+.marketplace-grid .product-bottom b{font-size:14px}
+.marketplace-grid .card-actions{margin-top:auto;padding-top:2px}
+.marketplace-grid .card-actions .btn{display:flex;justify-content:center;align-items:center;width:100%;min-width:0;flex:1 1 100%;padding:10px 8px;font-size:11px}
+@media(max-width:640px){.marketplace-grid .product-image{aspect-ratio:5/4}.marketplace-grid .product-image img{padding:6px}.marketplace-grid .product-info{padding:9px;gap:7px}.marketplace-grid .product-info h3{font-size:11px}.marketplace-grid .product-bottom b{font-size:12px}.marketplace-grid .card-actions .btn{font-size:10px;padding:9px 6px}}
+@media(max-width:360px){.marketplace-grid .product-info{padding:8px}.marketplace-grid .product-info h3{font-size:10px}}
