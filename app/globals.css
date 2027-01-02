@@ -220,3 +220,46 @@
 .detail-thumbnails button{width:66px;height:66px;flex:0 0 66px;padding:2px;border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
 .detail-thumbnails button.active{border:2px solid var(--green)}
 .detail-thumbnails img{width:100%;height:100%;object-fit:cover;border-radius:5px}
+
+
+/* My listings: responsive product cards and clear action layout */
+.my-listings-page{width:min(1120px,100%);min-width:0}
+.my-listings-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.my-listings-heading>div{min-width:0;flex:1}
+.my-listings-heading h2{font-family:Manrope,sans-serif;font-size:clamp(30px,5vw,43px);letter-spacing:-1.8px;margin:12px 0 7px}
+.my-listings-heading h2 em{font-style:normal;color:var(--green)}
+.my-listings-heading p{font-size:12px;line-height:1.65;color:var(--muted);margin:0}
+.my-listings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:26px}
+.my-listing-card{display:flex;gap:14px;min-width:0;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 5px 18px #19321c08}
+.my-listing-photo{width:116px;flex:0 0 116px;align-self:stretch;min-height:116px;overflow:hidden;border-radius:9px;background:#f1f4ef}
+.my-listing-photo img{display:block;width:100%;height:100%;min-height:116px;object-fit:contain;padding:6px}
+.my-listing-content{display:flex;flex:1;flex-direction:column;gap:8px;min-width:0}
+.my-listing-title{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+.my-listing-title h3{font-size:14px;line-height:1.4;margin:0;min-width:0;overflow-wrap:anywhere}
+.my-listing-title .status{flex:0 0 auto}
+.my-listing-meta{font-size:10px;color:var(--muted);line-height:1.5;margin:0;overflow-wrap:anywhere}
+.my-listing-price{font-size:14px;color:var(--green)}
+.my-listing-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;padding-top:5px}
+.my-listing-actions .btn{flex:1 1 auto;min-width:0;padding:9px 10px;font-size:10px;white-space:nowrap}
+.my-listing-actions .listing-delete{color:#a33e36;border-color:#f0d9d6}
+@media(max-width:900px){.my-listings-grid{grid-template-columns:1fr}}
+@media(max-width:620px){
+ .standalone.my-listings-page{width:100%;max-width:100%;margin:24px auto 60px;padding:0 13px}
+ .my-listings-heading{align-items:flex-start}
+ .my-listings-heading>.btn{flex:0 0 auto;padding:10px 12px}
+ .my-listings-grid{grid-template-columns:minmax(0,1fr);gap:11px;margin-top:20px}
+ .my-listing-card{gap:10px;padding:10px}
+ .my-listing-photo{width:88px;flex-basis:88px;min-height:100px}
+ .my-listing-photo img{min-height:100px}
+ .my-listing-title{flex-wrap:wrap}
+ .my-listing-title h3{font-size:12px}
+ .my-listing-meta{font-size:9px}
+ .my-listing-actions{gap:6px}
+ .my-listing-actions .btn{padding:9px 7px;font-size:9px}
+}
+@media(max-width:370px){
+ .my-listing-card{flex-direction:column}
+ .my-listing-photo{width:100%;height:150px;min-height:150px;flex-basis:150px}
+ .my-listing-photo img{min-height:150px}
+ .my-listing-actions .btn{flex:1 1 100%}
+}
