@@ -5,7 +5,8 @@ import {supabase} from "../../lib/supabase";
 import {Send,Search,MessageCircle,ArrowLeft,UserRound,Inbox as InboxIcon} from "lucide-react";
 
 export default function Inbox(){
- const ADMIN_ID="fef4e33a-687a-4d56-b03d-abb700d89a0a";\n const [user,setUser]=useState(null),[chats,setChats]=useState([]),[active,setActive]=useState(null),[msgs,setMsgs]=useState([]),[sending,setSending]=useState(false),[loading,setLoading]=useState(false),[search,setSearch]=useState("");
+ const ADMIN_ID="fef4e33a-687a-4d56-b03d-abb700d89a0a";
+ const [user,setUser]=useState(null),[chats,setChats]=useState([]),[active,setActive]=useState(null),[msgs,setMsgs]=useState([]),[sending,setSending]=useState(false),[loading,setLoading]=useState(false),[search,setSearch]=useState("");
  const inputRef=useRef(null),listRef=useRef(null);
  async function loadChats(uid){
   const {data,error}=await supabase.from("conversations").select("*").or("buyer_id.eq."+uid+",seller_id.eq."+uid).order("last_message_at",{ascending:false});
