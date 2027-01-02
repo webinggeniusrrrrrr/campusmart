@@ -5,7 +5,7 @@ import {useEffect,useState} from "react";
 import {supabase} from "../../lib/supabase";
 import {Menu,X,LayoutDashboard,Store,Plus,MessageCircle,Heart,Bell,User,LogOut,Package} from "lucide-react";
 
-const links=[["Marketplace","/",Store],["Dashboard","/dashboard",LayoutDashboard],["My listings","/listings",Package],["Inbox","/inbox",MessageCircle],["Saved items","/saved",Heart],["Recently viewed","/recently-viewed",Package],["Notifications","/notifications",Bell],["My profile","/profile",User],["Wanted listings","/wanted",Package],["Campus trends","/trends",LayoutDashboard],["AI Assistant","/assistant",MessageCircle]];
+const links=[["Marketplace","/",Store],["Dashboard","/dashboard",LayoutDashboard],["My listings","/listings",Package],["Seller analytics","/seller-analytics",LayoutDashboard],["Inbox","/inbox",MessageCircle],["Saved items","/saved",Heart],["Recently viewed","/recently-viewed",Package],["Notifications","/notifications",Bell],["My profile","/profile",User],["Wanted listings","/wanted",Package],["Campus trends","/trends",LayoutDashboard],["AI Assistant","/assistant",MessageCircle]];
 
 export default function SiteNav(){
   const path=usePathname();
