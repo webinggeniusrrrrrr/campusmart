@@ -12,14 +12,14 @@ export default function SellerAnalytics(){
  const [products,views,saves,chats]=await Promise.all([
   supabase.from("products").select("id,title,price_kobo,status").eq("seller_id",user.id),
   supabase.from("product_views").select("product_id,viewed_at").gte("viewed_at",new Date(Date.now()-30*86400000).toISOString()),
-  supabase.from("saved_products").select("product_id"),
+  supabase.rpc("get_seller_listing_save_counts"),
   supabase.from("conversations").select("id,product_id,created_at").eq("seller_id",user.id)
  ]);
  if(products.error){setError(products.error.message);setLoading(false);return}
- const own=products.data||[],ids=new Set(own.map(p=>p.id)),ownViews=(views.data||[]).filter(v=>ids.has(v.product_id)),ownSaves=(saves.data||[]).filter(s=>ids.has(s.product_id));
+ const own=products.data||[],ids=new Set(own.map(p=>p.id)),ownViews=(views.data||[]).filter(v=>ids.has(v.product_id)),saveCounts=saves.data||[];
  const counts={};ownViews.forEach(v=>counts[v.product_id]=(counts[v.product_id]||0)+1);
  const top=[...own].map(p=>({...p,views:counts[p.id]||0})).sort((a,b)=>b.views-a.views).slice(0,5);
- setStats({views:ownViews.length,weekViews:ownViews.filter(v=>v.viewed_at>=since).length,saves:ownSaves.length,enquiries:(chats.data||[]).length,active:own.filter(p=>p.status==="published").length,total:own.length,top});
+ setStats({views:ownViews.length,weekViews:ownViews.filter(v=>v.viewed_at>=since).length,saves:saveCounts.reduce((sum,s)=>sum+Number(s.save_count||0),0),enquiries:(chats.data||[]).length,active:own.filter(p=>p.status==="published").length,total:own.length,top});
  setLoading(false);
  })()},[]);
  return <><SiteNav/><main className="standalone page-wide"><div className="eyebrow">SELLER SPACE</div><h1>Seller <em>analytics.</em></h1><p className="profile-intro">See how students discover and interact with your listings. Listing views are recorded from product detail pages.</p>
