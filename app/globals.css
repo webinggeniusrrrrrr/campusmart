@@ -163,3 +163,5 @@
  .current-email b{text-align:left}
  .settings-form .btn{width:100%;justify-content:center}
 }
+
+.store-avatar{overflow:hidden}.store-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
